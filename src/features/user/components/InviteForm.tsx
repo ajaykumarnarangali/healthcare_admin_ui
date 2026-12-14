@@ -314,7 +314,7 @@ function InviteForm() {
                                 ) : (
                                     <div className="mt-1 border border-slate-200 rounded-lg bg-white p-4 text-center">
                                         <p className="text-sm text-text-muted">
-                                            No hospitals found.
+                                            No unassigned hospitals found.
                                         </p>
                                     </div>
                                 )}

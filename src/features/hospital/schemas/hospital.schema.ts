@@ -104,7 +104,7 @@ export const hospitalBaseSchema = zod.object({
                 .min(2, "Country must contain at least 2 characters")
                 .max(100, "Country cannot exceed 100 characters")
                 .optional()
-        )
+        ) 
         .optional(),
 
     postalCode: zod

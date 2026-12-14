@@ -2,6 +2,7 @@ import type { RouteObject } from "react-router-dom";
 import HospitalAdminLayout from "../layouts/HospitalAdminLayout";
 import HospitalAdminDashboard from "../features/dashboard/pages/HospitalAdminDashboard";
 import ProfileManagement from "../features/user/pages/ProfileManagement";
+import DepartmentManagement from "../features/department/pages/DepartmentManagement";
 
 const hospitalAdminRoutes: RouteObject[] = [
     {
@@ -17,7 +18,7 @@ const hospitalAdminRoutes: RouteObject[] = [
             },
             {
                 path: "departments",
-                element: <div>Departments</div>,
+                element: <DepartmentManagement />,
             },
             {
                 path: "doctors",

@@ -25,6 +25,24 @@ export const IconDashboard = (p: IconProps) => (
     </svg>
 );
 
+export const IconPower = (p: IconProps) => (
+    <svg
+        width={p.size ?? 20}
+        height={p.size ?? 20}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={p.className}
+        style={p.style}
+    >
+        <path d="M12 2v10" />
+        <path d="M18.4 6.6a9 9 0 1 1-12.8 0" />
+    </svg>
+);
+
 export const IconClose = (p: IconProps) => (
     <svg
         width={p.size ?? 20}
