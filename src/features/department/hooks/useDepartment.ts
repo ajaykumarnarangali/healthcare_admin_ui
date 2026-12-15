@@ -1,7 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Department } from "../types/department";
 import * as departmentService from "../services/department.service";
 import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
+import { throttle } from "../../../utils/formhelper";
+
+import { toast } from "sonner";
 
 
 export function useDepartment() {
@@ -36,9 +39,36 @@ export function useDepartment() {
         return () => controller.abort();
     }, []);
 
+    async function onToggleStatus(department: Department) {
+        try {
+            const res = await departmentService.toggleStatus(department.departmentId, department.departmentStatus);
+            if (res.success) {
+                setDepartments((prev) => {
+                    return prev.map((dept) => {
+                        return dept.departmentId === department.departmentId
+                            ? { ...dept, departmentStatus: res.data.status }
+                            : dept;
+                    });
+                });
+            }
+        } catch (error) {
+            toast.error(getApiErrorMessage(error));
+        }
+    }
+
+    const throttledToggleStatus = useCallback(
+        throttle<(department: Department) => Promise<void>>(
+            onToggleStatus,
+            2000,
+            () => toast.info("Please wait before trying again.")
+        ),
+        []
+    );
+
     return {
         departments,
         isFetching,
-        fetchError
+        fetchError,
+        throttledToggleStatus
     }
 }

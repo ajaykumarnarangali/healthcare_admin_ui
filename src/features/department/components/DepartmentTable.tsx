@@ -4,13 +4,13 @@ import { IconEdit, IconPower } from "../../../components/Icons";
 interface DepartmentTableProps {
   departments: Department[];
   // onEdit: (department: Department) => void;
-  // onToggleStatus: (department: Department) => void;
+  throttledToggleStatus: (department: Department) => void;
 }
 
 function DepartmentTable({
   departments,
   // onEdit,
-  // onToggleStatus
+  throttledToggleStatus
 }: DepartmentTableProps) {
 
   return (
@@ -85,7 +85,7 @@ function DepartmentTable({
                 </td>
 
                 <td className="px-4 py-4">
-                  <div className="flex items-center justify-center gap-3">
+                  <div className="flex items-center justify-center gap-2">
                     <button
                       type="button"
                       title="Edit Department"
@@ -102,7 +102,7 @@ function DepartmentTable({
                           ? "Deactivate Department"
                           : "Activate Department"
                       }
-                      // onClick={() => onToggleStatus(department)}
+                      onClick={() => throttledToggleStatus(department)}
                       className={`p-2 rounded-md transition-colors ${department.departmentStatus === "ACTIVE"
                         ? "text-red-500 hover:bg-red-50"
                         : "text-emerald-600 hover:bg-emerald-50"

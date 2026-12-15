@@ -79,3 +79,37 @@ export function isFormDataEmpty(formData: FormData): boolean {
 
     return isEmpty;
 }
+
+
+/**
+ * Throttles function execution by allowing only one call
+ * within the specified delay. Subsequent calls are ignored
+ * and trigger the onThrottle callback until the delay expires.
+- func: T – The callback function to execute (e.g., API call).
+- delay: number – The time interval in milliseconds between allowed executions.
+- onThrottle: () => void – Callback executed when a call is blocked because the throttle interval hasn't expired.
+ */
+export function throttle<T extends (...args: any[]) => any>(
+    func: T,
+    delay: number,
+    onThrottle: () => void
+) {
+    let start: number | null = null;
+
+    return function (...args: Parameters<T>) {
+        const currentTimeStamp = Date.now();
+        if (start !== null && currentTimeStamp - start < delay) {
+            onThrottle();
+            return;
+        }
+
+        if (start === null) {
+            func(...args);
+            start = Date.now();
+
+            setTimeout(() => {
+                start = null;
+            }, delay);
+        }
+    };
+}
