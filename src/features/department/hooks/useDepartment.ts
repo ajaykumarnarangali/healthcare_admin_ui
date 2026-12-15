@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import type { Department } from "../types/department";
 import * as departmentService from "../services/department.service";
 import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
-import { throttle } from "../../../utils/formhelper";
-
+import { createPayload, isPayloadEmpty, throttle } from "../../../utils/formhelper";
+import type { DeptFormOutput } from "../schemas/department.schema";
 import { toast } from "sonner";
 
 
@@ -99,6 +99,75 @@ export function useDepartment() {
         })
     }
 
+    async function handleFormSubmit(
+        mode: "create" | "edit",
+        data: DeptFormOutput,
+        dirtyFields: Partial<Record<keyof DeptFormOutput, boolean>>
+    ) {
+
+        const payload =
+            mode === "create"
+                ? createPayload(data, "all")
+                : createPayload(data, "dirty", dirtyFields);
+        const deptId = mode == "create" ? null : selectedDept?.departmentId ?? null;
+
+        const payloadEmpty = isPayloadEmpty(payload);
+
+        if (payloadEmpty) {
+            toast.error("No changes detected.");
+            return;
+        }
+
+        if (mode === "edit" && !deptId) {
+            toast.error("Department ID is missing.");
+            return;
+        }
+
+        try {
+            let res;
+            if (mode === "create") {
+                res = await departmentService.createDepartment(payload as DeptFormOutput);
+
+                if (res.success) {
+                    const newDepartment: Department = {
+                        departmentId: res.data.id,
+                        departmentName: res.data.name,
+                        departmentStatus: res.data.status,
+                        departmentDesc: res.data.description,
+                        doctorCount: "0"
+                    };
+                    setDepartments((prev) => [...prev, newDepartment]);
+
+                    toast.success("department added successfully");
+                }
+            } else {
+                res = await departmentService.updateDepartment(deptId as string, payload as DeptFormOutput);
+
+                if (res.success) {
+                    const updatedDepartment: Department = {
+                        departmentId: res.data.id,
+                        departmentName: res.data.name,
+                        departmentStatus: res.data.status,
+                        departmentDesc: res.data.description,
+                        doctorCount: selectedDept?.doctorCount ?? "0"
+                    };
+                    setDepartments((prev) =>
+                        prev.map((dept) =>
+                            dept.departmentId === updatedDepartment.departmentId
+                                ? updatedDepartment
+                                : dept
+                        )
+                    );
+
+                    toast.success("department updated successfully");
+                }
+            }
+            onCancel();
+        } catch (error) {
+            toast.error(getApiErrorMessage(error));
+        }
+    }
+
     return {
         departments,
         isFetching,
@@ -107,6 +176,8 @@ export function useDepartment() {
         onCreate,
         onCancel,
         modalState,
+        selectedDept,
+        handleFormSubmit,
         throttledToggleStatus
     }
 }

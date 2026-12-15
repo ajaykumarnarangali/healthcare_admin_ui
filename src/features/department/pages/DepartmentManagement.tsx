@@ -15,6 +15,8 @@ function DepartmentManagement() {
         onCreate,
         onCancel,
         modalState,
+        selectedDept,
+        handleFormSubmit,
         throttledToggleStatus
     } = useDepartment();
 
@@ -28,7 +30,13 @@ function DepartmentManagement() {
             </div>
             {
                 modalState.isOpen && (
-                    <DepartmentFormModal {...{ mode: modalState.mode, onCreate, onCancel }} />
+                    <DepartmentFormModal {...{
+                        mode: modalState.mode,
+                        handleFormSubmit,
+                        selectedDept,
+                        onCreate,
+                        onCancel
+                    }} />
                 )
             }
         </div>
