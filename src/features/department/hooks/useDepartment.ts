@@ -13,6 +13,16 @@ export function useDepartment() {
     const [isFetching, setFetching] = useState<boolean>(true);
     const [fetchError, setFetchError] = useState<string | null>(null);
 
+    const [selectedDept, setSelectDept] = useState<Department | null>(null);
+    const [modalState, setModalState] = useState<{
+        isOpen: boolean;
+        mode: "create" | "edit";
+    }>({
+        isOpen: false,
+        mode: "create"
+    });
+
+
     async function getDepartments(signal: AbortSignal) {
         setFetchError(null);
         try {
@@ -65,10 +75,38 @@ export function useDepartment() {
         []
     );
 
+    function onEdit(department: Department) {
+        setSelectDept(department);
+        setModalState({
+            isOpen: true,
+            mode: "edit"
+        });
+    }
+
+    function onCreate() {
+        setSelectDept(null);
+        setModalState({
+            isOpen: true,
+            mode: "create"
+        });
+    }
+
+    function onCancel() {
+        setSelectDept(null);
+        setModalState({
+            isOpen: false,
+            mode: "create"
+        })
+    }
+
     return {
         departments,
         isFetching,
         fetchError,
+        onEdit,
+        onCreate,
+        onCancel,
+        modalState,
         throttledToggleStatus
     }
 }

@@ -1,10 +1,15 @@
 import { HOSPITAL_ADMIN_PERMISSIONS } from "../../../constants/permissions";
 import { usePermission } from "../../../hooks/usePermission";
 
-function DepartmentPageHeader() {
+
+interface DepartmentHeaderProps {
+    onCreate: () => void;
+}
+
+function DepartmentPageHeader({ onCreate }: DepartmentHeaderProps) {
     const { hasPermission } = usePermission();
     const canManageDepartment = hasPermission(HOSPITAL_ADMIN_PERMISSIONS.DEPARTMENT.MANAGE);
-    
+
     return (
         <div
             className="p-3 pt-4 pb-6 lg:p-6 mb-4 rounded-xl border
@@ -24,7 +29,7 @@ function DepartmentPageHeader() {
             {canManageDepartment && (
                 <button
                     type="button"
-                    // onClick={handleCreateDepartment}
+                    onClick={onCreate}
                     className="flex gap-2 text-[13px] font-semibold text-white
                        bg-primary rounded-lg items-center justify-center
                        px-4 py-[10px] hover:opacity-90

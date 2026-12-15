@@ -3,13 +3,13 @@ import { IconEdit, IconPower } from "../../../components/Icons";
 
 interface DepartmentTableProps {
   departments: Department[];
-  // onEdit: (department: Department) => void;
+  onEdit: (department: Department) => void;
   throttledToggleStatus: (department: Department) => void;
 }
 
 function DepartmentTable({
   departments,
-  // onEdit,
+  onEdit,
   throttledToggleStatus
 }: DepartmentTableProps) {
 
@@ -89,7 +89,7 @@ function DepartmentTable({
                     <button
                       type="button"
                       title="Edit Department"
-                      // onClick={() => onEdit(department)}
+                      onClick={() => onEdit(department)}
                       className="p-2 rounded-md text-slate-600 hover:bg-[#e0f1f4] transition-colors"
                     >
                       <IconEdit className="w-3.5 h-3.5" />
